@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alan Barrett's Cosmic Web Developer Portfolio</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Orbitron', sans-serif; /* Keeping the fun sci-fi font */
+            color: #fff;
+            overflow-x: hidden;
+            display: grid;
+            grid-template-rows: auto 1fr auto; /* Incorporating CSS Grid for overall body layout */
+            min-height: 100vh;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        main {
+            display: grid;
+            grid-template-rows: auto auto auto auto auto; /* Added for skills section */
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8); /* Darker black overlay */
+            padding: 20px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #00ffff; /* Cyan */
+            text-decoration: none;
+            font-size: 1.2em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a020f0; /* Purple */
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: grid;
+            place-items: center; /* Using Grid for centering content */
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6); /* Black overlay */
+        }
+
+        #hero-content {
+            display: grid;
+            grid-template-rows: auto auto;
+            gap: 10px;
+        }
+
+        #hero h1 {
+            font-size: 4em;
+            margin: 0;
+            text-shadow: 0 0 10px #00ffff; /* Cyan glow */
+        }
+
+        #hero p {
+            font-size: 2em;
+            text-shadow: 0 0 5px #a020f0; /* Purple glow */
+        }
+
+        /* About Section */
+        #about {
+            padding: 100px 20px;
+            background: rgba(0, 0, 0, 0.7); /* Black overlay */
+            text-align: center;
+            display: grid;
+            place-items: center;
+        }
+
+        #about-content {
+            max-width: 800px;
+            display: grid;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+
+        #about h2 {
+            font-size: 3em;
+            border-bottom: 2px solid #00ffff; /* Cyan border */
+            padding-bottom: 10px;
+            margin: 0;
+        }
+
+        #about p {
+            font-size: 1.2em;
+            margin: 0;
+        }
+
+        /* Skills Section */
+        #skills {
+            padding: 100px 20px;
+            background: rgba(0, 0, 0, 0.7); /* Black overlay */
+            text-align: center;
+            display: grid;
+            place-items: center;
+        }
+
+        #skills h2 {
+            font-size: 3em;
+            border-bottom: 2px solid #a020f0; /* Purple border */
+            padding-bottom: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .skill {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            color: #ffffff; /* Pure white */
+            text-shadow: 0 0 5px #00ffff; /* Cyan glow */
+            transition: transform 0.3s;
+        }
+
+        .skill:hover {
+            transform: scale(1.1);
+        }
+
+        /* Projects Section */
+        #projects {
+            padding: 100px 20px;
+            background: rgba(0, 0, 0, 0.7); /* Black overlay */
+            text-align: center;
+            display: grid;
+            place-items: center;
+        }
+
+        #projects h2 {
+            font-size: 3em;
+            border-bottom: 2px solid #a020f0; /* Purple border */
+            padding-bottom: 10px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive columns for projects */
+            gap: 40px; /* Increased gap to reduce clutter */
+            max-width: 1200px; /* Wider max-width for larger screens */
+            margin: 40px auto;
+        }
+
+        .project {
+            background: rgba(0, 0, 0, 0.5); /* Black semi-transparent background */
+            border: 2px solid #00ffff; /* Cyan border */
+            border-radius: 15px; /* Softer corners */
+            padding: 20px;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+            display: grid; /* Internal Grid for project card content */
+            grid-template-rows: auto auto auto auto;
+            gap: 15px; /* Better internal spacing */
+            overflow: hidden; /* Prevent image overflow */
+        }
+
+        .project:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #00ffff; /* Cyan glow on hover */
+        }
+
+        .project img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px; /* Rounded image corners */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Subtle shadow for depth */
+            transition: transform 0.3s ease; /* Smooth zoom on hover */
+        }
+
+        .project:hover img {
+            transform: scale(1.1); /* Slight zoom effect on hover */
+        }
+
+        .project h3 {
+            font-size: 1.8em;
+            margin: 0;
+            text-shadow: 0 0 5px #00ffff; /* Cyan glowing title */
+        }
+
+        .project p {
+            font-size: 1.1em;
+            margin: 0;
+            opacity: 0.9; /* Slightly transparent for readability */
+        }
+
+        .project-links {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .project a {
+            color: #a020f0; /* Purple */
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border: 1px solid #a020f0; /* Purple border */
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .project a:hover {
+            background: #a020f0; /* Purple background */
+            color: #fff;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 100px 20px;
+            background: rgba(0, 0, 0, 0.7); /* Black overlay */
+            text-align: center;
+            display: grid;
+            place-items: center;
+        }
+
+        #contact-content {
+            max-width: 800px;
+            display: grid;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+
+        #contact h2 {
+            font-size: 3em;
+            border-bottom: 2px solid #00ffff; /* Cyan border */
+            padding-bottom: 10px;
+            margin: 0;
+        }
+
+        .links {
+            display: flex; /* Changed to flex for inline display */
+            flex-direction: row;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap; /* Allows wrapping if needed, but primarily inline */
+        }
+
+        .links a {
+            padding: 10px 20px;
+            background: #00ffff; /* Cyan background */
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            transition: background 0.3s;
+            text-align: center;
+        }
+
+        .links a:hover {
+            background: #a020f0; /* Purple hover */
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8); /* Darker black */
+        }
+
+        /* Media Queries for Mobile Responsiveness */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 3em;
+            }
+
+            #hero p {
+                font-size: 1.5em;
+            }
+
+            #about h2, #skills h2, #projects h2, #contact h2 {
+                font-size: 2.5em;
+            }
+
+            #about p {
+                font-size: 1em;
+            }
+
+            .project h3 {
+                font-size: 1.5em;
+            }
+
+            .project p {
+                font-size: 1em;
+            }
+
+            nav {
+                flex-direction: column; /* Stack nav vertically on smaller screens */
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 1em;
+            }
+
+            .links {
+                flex-direction: column; /* Stack contact links vertically on mobile */
+            }
+
+            .links a {
+                width: 80%;
+                margin: 10px auto;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); /* Adjust for mobile */
+            }
+
+            #contact-content {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #hero h1 {
+                font-size: 2.5em;
+            }
+
+            #hero p {
+                font-size: 1.2em;
+            }
+
+            #about, #skills, #projects, #contact {
+                padding: 80px 10px;
+            }
+
+            .project-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .project-links a {
+                width: 100%;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+    <!-- Three.js and post-processing scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/TexturePass.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/BloomPass.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div id="hero-content">
+                <h1>Alan Barrett</h1>
+                <p>Web Developer Exploring the Digital Universe</p>
+            </div>
+        </section>
+
+        <section id="about">
+            <div id="about-content">
+                <h2>About Me</h2>
+                <p>I'm a passionate web developer with a love for creating interactive and visually stunning websites. My journey in the cosmos of code has led me to master HTML, CSS, JavaScript, and beyond. Let's launch your ideas into orbit!</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">Mongo</div>
+                <div class="skill">Python</div>
+                <div class="skill">GitHub</div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <div class="project">
+                    <img src="[Project 1 Image URL]" alt="[Project 1 Title]">
+                    <h3>Project 1: [Project Title]</h3>
+                    <p>[Brief description of the project. Add details about technologies used and what makes it unique.]</p>
+                    <div class="project-links">
+                        <a href="[Live Demo Link]" target="_blank">Live Demo</a>
+                        <a href="[GitHub Repo Link]" target="_blank">Code</a>
+                    </div>
+                </div>
+                <div class="project">
+                    <img src="[Project 2 Image URL]" alt="[Project 2 Title]">
+                    <h3>Project 2: [Project Title]</h3>
+                    <p>[Brief description]</p>
+                    <div class="project-links">
+                        <a href="[Live Demo Link]" target="_blank">Live Demo</a>
+                        <a href="[GitHub Repo Link]" target="_blank">Code</a>
+                    </div>
+                </div>
+                <div class="project">
+                    <img src="[Project 3 Image URL]" alt="[Project 3 Title]">
+                    <h3>Project 3: [Project Title]</h3>
+                    <p>[Brief description]</p>
+                    <div class="project-links">
+                        <a href="[Live Demo Link]" target="_blank">Live Demo</a>
+                        <a href="[GitHub Repo Link]" target="_blank">Code</a>
+                    </div>
+                </div>
+                <div class="project">
+                    <img src="[Project 4 Image URL]" alt="[Project 4 Title]">
+                    <h3>Project 4: [Project Title]</h3>
+                    <p>[Brief description]</p>
+                    <div class="project-links">
+                        <a href="[Live Demo Link]" target="_blank">Live Demo</a>
+                        <a href="[GitHub Repo Link]" target="_blank">Code</a>
+                    </div>
+                </div>
+                <div class="project">
+                    <img src="[Project 5 Image URL]" alt="[Project 5 Title]">
+                    <h3>Project 5: [Project Title]</h3>
+                    <p>[Brief description]</p>
+                    <div class="project-links">
+                        <a href="[Live Demo Link]" target="_blank">Live Demo</a>
+                        <a href="[GitHub Repo Link]" target="_blank">Code</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div id="contact-content">
+                <h2>Get in Touch</h2>
+                <div class="links">
+                    <a href="[Path to your CV.pdf]" download>Download CV</a>
+                    <a href="[Your GitHub URL]" target="_blank">GitHub</a>
+                    <a href="[Your LinkedIn URL]" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Alan Barrett. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Enhanced nebula effect with added star field, planet, asteroid belt, comet trails, spaceship flyby, space station, and additional nebula gas clouds
+        let scene, camera, renderer, composer, cloudParticles = [], stars, planet, asteroidBelt, comets = [], spaceshipGroup, spaceStation, time = 0, backgroundPlanets = [];
+
+        const isMobile = /Mobi|Android/i.test(navigator.userAgent); // Detect mobile
+
+        scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0193a3, 0.001); // Adjusted fog to fit color scheme
+
+        camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+        camera.position.z = 1;
+        camera.rotation.x = 1.16;
+        camera.rotation.y = -0.12;
+        camera.rotation.z = 0.27;
+
+        renderer = new THREE.WebGLRenderer({ antialias: !isMobile }); // Disable antialias on mobile
+        renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2)); // Lower pixel ratio on mobile
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(scene.fog.color);
+        document.body.appendChild(renderer.domElement);
+
+        composer = new THREE.EffectComposer(renderer);
+        composer.addPass(new THREE.RenderPass(scene, camera));
+
+        let ambient = new THREE.AmbientLight(0x555555);
+        scene.add(ambient);
+
+        let directionalLight = new THREE.DirectionalLight(0xff8c19);
+        directionalLight.position.set(0, 0, 1);
+        scene.add(directionalLight);
+
+        let orangeLight = new THREE.PointLight(0x006600, 50, 450, 1.7);
+        orangeLight.position.set(200, 300, 100);
+        scene.add(orangeLight);
+        let redLight = new THREE.PointLight(0x0193a3, 50, 450, 1.7);
+        redLight.position.set(100, 300, 100);
+        scene.add(redLight);
+        let blueLight = new THREE.PointLight(0x3677ac, 50, 450, 1.7);
+        blueLight.position.set(300, 300, 200);
+        scene.add(blueLight);
+
+        let loader = new THREE.TextureLoader();
+        loader.load('https://raw.githubusercontent.com/navin-navi/codepen-assets/master/images/smoke.png', function(texture) {
+            let cloudGeo = new THREE.PlaneBufferGeometry(500, 500);
+            let cloudMaterial = new THREE.MeshLambertMaterial({
+                map: texture,
+                transparent: true
+            });
+
+            const cloudCount = isMobile ? 20 : 50; // Reduce clouds on mobile
+            for (let p = 0; p < cloudCount; p++) {
+                let cloud = new THREE.Mesh(cloudGeo, cloudMaterial);
+                cloud.position.set(
+                    Math.random() * 800 - 400,
+                    500,
+                    Math.random() * 500 - 500
+                );
+                cloud.rotation.x = 1.16;
+                cloud.rotation.y = -0.12;
+                cloud.rotation.z = Math.random() * 2 * Math.PI;
+                cloud.material.opacity = 0.55;
+                cloudParticles.push(cloud);
+                scene.add(cloud);
+            }
+
+            // Add additional nebula gas clouds with purple tint and different opacity
+            let purpleCloudMaterial = new THREE.MeshLambertMaterial({
+                map: texture,
+                transparent: true,
+                color: 0xa020f0 // Purple tint
+            });
+
+            const purpleCloudCount = isMobile ? 10 : 30; // Reduce on mobile
+            for (let p = 0; p < purpleCloudCount; p++) {
+                let cloud = new THREE.Mesh(cloudGeo, purpleCloudMaterial);
+                cloud.position.set(
+                    Math.random() * 600 - 300,
+                    400,
+                    Math.random() * 400 - 400
+                );
+                cloud.rotation.x = 1.16;
+                cloud.rotation.y = -0.12;
+                cloud.rotation.z = Math.random() * 2 * Math.PI;
+                cloud.material.opacity = 0.35; // Lower opacity for gas-like effect
+                cloudParticles.push(cloud); // Add to array for rotation
+                scene.add(cloud);
+            }
+        });
+
+        // Add star field
+        const starGeometry = new THREE.BufferGeometry();
+        const starMaterial = new THREE.PointsMaterial({ color: 0xFFFFFF, size: 0.1 });
+        const starVertices = [];
+        const starCount = isMobile ? 2000 : 10000; // Reduce stars on mobile
+        for (let i = 0; i < starCount; i++) {
+            const x = THREE.MathUtils.randFloatSpread(2000);
+            const y = THREE.MathUtils.randFloatSpread(2000);
+            const z = THREE.MathUtils.randFloatSpread(2000);
+            starVertices.push(x, y, z);
+        }
+        starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+        stars = new THREE.Points(starGeometry, starMaterial);
+        scene.add(stars);
+
+        // Add a simple planet
+        const segments = isMobile ? 16 : 32; // Reduce geometry complexity on mobile
+        const planetGeometry = new THREE.SphereGeometry(20, segments, segments);
+        const planetMaterial = new THREE.MeshPhongMaterial({
+            color: 0xA020F0, // Purple planet
+            specular: 0xFFFFFF,
+            shininess: 10
+        });
+        planet = new THREE.Mesh(planetGeometry, planetMaterial);
+        planet.position.set(200, 100, -300);
+        scene.add(planet);
+
+        // Add background planets
+        const bgPlanetMaterial = new THREE.MeshPhongMaterial({
+            color: 0x00FFFF, // Cyan for variety
+            specular: 0xFFFFFF,
+            shininess: 5
+        });
+        const bgPlanetCount = isMobile ? 1 : 3; // Reduce on mobile
+        for (let i = 0; i < bgPlanetCount; i++) {
+            const size = Math.random() * 10 + 5;
+            const bgPlanet = new THREE.Mesh(planetGeometry, bgPlanetMaterial);
+            bgPlanet.scale.set(size / 20, size / 20, size / 20); // Scale relative to main planet
+            bgPlanet.position.set(
+                Math.random() * 800 - 400,
+                Math.random() * 600 - 300,
+                Math.random() * -600 - 600 // Far back
+            );
+            backgroundPlanets.push(bgPlanet);
+            scene.add(bgPlanet);
+        }
+
+        // Add asteroid belt
+        asteroidBelt = new THREE.Group();
+        scene.add(asteroidBelt);
+        const asteroidGeometry = new THREE.IcosahedronGeometry(1, 0); // Rocky shape
+        const asteroidMaterial = new THREE.MeshPhongMaterial({ color: 0x808080 });
+        const asteroidCount = isMobile ? 50 : 200; // Reduce on mobile
+        for (let i = 0; i < asteroidCount; i++) {
+            const size = Math.random() * 2 + 1;
+            const asteroid = new THREE.Mesh(asteroidGeometry, asteroidMaterial);
+            asteroid.scale.set(size, size, size);
+            const theta = Math.random() * Math.PI * 2;
+            const r = 300 + Math.random() * 100; // Belt radius between 300-400
+            const x = r * Math.cos(theta);
+            const y = r * Math.sin(theta);
+            const z = (Math.random() - 0.5) * 20; // Small z variation for thickness
+            asteroid.position.set(x, y, z);
+            asteroid.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+            asteroidBelt.add(asteroid);
+        }
+        asteroidBelt.position.set(-200, -100, -400); // Adjust to be visible
+
+        // Add comet trails
+        class Comet {
+            constructor() {
+                this.position = new THREE.Vector3(
+                    THREE.MathUtils.randFloatSpread(1000),
+                    THREE.MathUtils.randFloatSpread(1000),
+                    THREE.MathUtils.randFloatSpread(1000)
+                );
+                this.velocity = new THREE.Vector3(
+                    THREE.MathUtils.randFloat(-0.5, 0.5),
+                    THREE.MathUtils.randFloat(-0.5, 0.5),
+                    THREE.MathUtils.randFloat(-0.5, 0.5)
+                ).normalize().multiplyScalar(THREE.MathUtils.randFloat(1, 3)); // Random direction and speed
+                this.trailPoints = [];
+                this.maxTrailLength = isMobile ? 20 : 50; // Shorter trails on mobile
+                this.trailGeometry = new THREE.BufferGeometry();
+                this.trailMaterial = new THREE.LineBasicMaterial({ color: 0x00FFFF, transparent: true, opacity: 0.5 });
+                this.trail = new THREE.Line(this.trailGeometry, this.trailMaterial);
+                scene.add(this.trail);
+            }
+
+            update() {
+                this.position.add(this.velocity);
+                this.trailPoints.push(this.position.clone());
+                if (this.trailPoints.length > this.maxTrailLength) {
+                    this.trailPoints.shift();
+                }
+                // Update trail geometry
+                const positions = [];
+                this.trailPoints.forEach((point, index) => {
+                    positions.push(point.x, point.y, point.z);
+                });
+                this.trailGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+                // Reset if out of bounds
+                if (this.position.length() > 1500) {
+                    this.position.multiplyScalar(-0.5); // Bounce back roughly
+                }
+            }
+        }
+
+        // Create multiple comets
+        const cometCount = isMobile ? 2 : 5; // Reduce on mobile
+        for (let i = 0; i < cometCount; i++) {
+            comets.push(new Comet());
+        }
+
+        // Add spaceship flyby
+        spaceshipGroup = new THREE.Group();
+        // Simple spaceship: body (cylinder), nose (cone), wings (boxes)
+        const bodyGeometry = new THREE.CylinderGeometry(2, 2, 10, segments); // Use reduced segments
+        const bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x00FFFF }); // Cyan body
+        const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+        body.rotation.z = Math.PI / 2; // Horizontal
+        spaceshipGroup.add(body);
+
+        const noseGeometry = new THREE.ConeGeometry(2, 5, segments);
+        const nose = new THREE.Mesh(noseGeometry, bodyMaterial);
+        nose.position.x = 5; // Front
+        nose.rotation.z = Math.PI / 2;
+        spaceshipGroup.add(nose);
+
+        const wingGeometry = new THREE.BoxGeometry(8, 1, 2);
+        const wingMaterial = new THREE.MeshPhongMaterial({ color: 0xA020F0 }); // Purple wings
+        const leftWing = new THREE.Mesh(wingGeometry, wingMaterial);
+        leftWing.position.set(0, 0, 3);
+        spaceshipGroup.add(leftWing);
+        const rightWing = new THREE.Mesh(wingGeometry, wingMaterial);
+        rightWing.position.set(0, 0, -3);
+        spaceshipGroup.add(rightWing);
+
+        // Initial position off-screen
+        spaceshipGroup.position.set(-600, 0, -200);
+        spaceshipGroup.rotation.y = Math.PI / 4; // Angle it
+        scene.add(spaceshipGroup);
+
+        // Add space station
+        const spaceStationGroup = new THREE.Group();
+        // Central hub (sphere)
+        const hubGeometry = new THREE.SphereGeometry(10, segments, segments);
+        const hubMaterial = new THREE.MeshPhongMaterial({ color: 0xA020F0, specular: 0xFFFFFF, shininess: 50 });
+        const hub = new THREE.Mesh(hubGeometry, hubMaterial);
+        spaceStationGroup.add(hub);
+
+        // Solar panels (boxes)
+        const panelGeometry = new THREE.BoxGeometry(20, 1, 5);
+        const panelMaterial = new THREE.MeshPhongMaterial({ color: 0x00FFFF });
+        const panel1 = new THREE.Mesh(panelGeometry, panelMaterial);
+        panel1.position.set(15, 0, 0);
+        spaceStationGroup.add(panel1);
+        const panel2 = new THREE.Mesh(panelGeometry, panelMaterial);
+        panel2.position.set(-15, 0, 0);
+        spaceStationGroup.add(panel2);
+        const panel3 = new THREE.Mesh(panelGeometry, panelMaterial);
+        panel3.position.set(0, 0, 15);
+        panel3.rotation.y = Math.PI / 2;
+        spaceStationGroup.add(panel3);
+        const panel4 = new THREE.Mesh(panelGeometry, panelMaterial);
+        panel4.position.set(0, 0, -15);
+        panel4.rotation.y = Math.PI / 2;
+        spaceStationGroup.add(panel4);
+
+        // Position and rotate
+        spaceStationGroup.position.set(-100, 200, -400);
+        scene.add(spaceStationGroup);
+
+        loader.load('https://raw.githubusercontent.com/navin-navi/codepen-assets/master/images/stars.jpg', function(texture) {
+            const texturePass = new THREE.TexturePass(texture);
+            texturePass.renderToScreen = false;
+            texturePass.opacity = 0.2;
+
+            const bloomPass = new THREE.BloomPass(1.5, 25, 4.0, 256);
+
+            if (!isMobile) { // Disable bloom on mobile for performance
+                composer.addPass(bloomPass);
+            }
+            composer.addPass(texturePass);
+        });
+
+        function render() {
+            requestAnimationFrame(render);
+            time += isMobile ? 0.02 : 0.01; // Slower updates on mobile
+            cloudParticles.forEach(p => {
+                p.rotation.z -= 0.001;
+            });
+            // Rotate stars, planet, and asteroid belt
+            stars.rotation.y += 0.0002;
+            planet.rotation.y += 0.001;
+            asteroidBelt.rotation.z += 0.0005;
+            // Update comets
+            comets.forEach(comet => comet.update());
+            // Spaceship flyby animation
+            spaceshipGroup.position.x += isMobile ? 0.5 : 1; // Slower on mobile
+            if (spaceshipGroup.position.x > 600) {
+                spaceshipGroup.position.x = -600; // Reset to left
+            }
+            // Rotate space station
+            spaceStationGroup.rotation.y += 0.0005;
+            // Animate nebula colors by changing light colors
+            const purpleIntensity = Math.sin(time) * 0.5 + 0.5; // 0 to 1
+            const cyanIntensity = Math.cos(time) * 0.5 + 0.5; // 0 to 1
+            redLight.color.setRGB(cyanIntensity, 0.5, purpleIntensity); // Mix cyan and purple
+            blueLight.color.setRGB(purpleIntensity, cyanIntensity, 0.5);
+            orangeLight.color.setRGB(0.5, purpleIntensity, cyanIntensity);
+            composer.render();
+        }
+
+        render();
+
+        window.addEventListener('resize', function() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        }, false);
+    </script>
+</body>
+</html>
